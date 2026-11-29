@@ -6,7 +6,9 @@ internal sealed class FakeCurrentUserService : ICurrentUserService
 {
     public string? UserId { get; set; }
     public string? Email { get; set; }
-    public string? PhoneNumber { get; set; }
     public bool IsAuthenticated { get; set; }
-    public bool IsSeller { get; set; }
+    public Guid? ProfileId { get; set; }
+    public HashSet<string> Permissions { get; } = [];
+
+    public bool HasPermission(string permission) => Permissions.Contains(permission);
 }
