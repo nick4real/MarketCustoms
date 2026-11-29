@@ -1,7 +1,8 @@
 using MC.Catalog.Application;
+using MC.Catalog.Application.Common;
 using MC.Catalog.Infrastructure;
 using MC.Shared.API;
-using MC.Shared.Infrastructure.Interfaces.Persistence;
+using MC.Shared.Infrastructure.Seeding;
 using Scalar.AspNetCore;
 
 // Builder
@@ -13,7 +14,7 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddControllers();
 
 builder.AddAuthenticationDefaults();
-builder.Services.AddAuthorization();
+builder.Services.AddPermissionAuthorization(Permissions.All);
 
 if (builder.Environment.IsDevelopment())
 {
@@ -22,6 +23,8 @@ if (builder.Environment.IsDevelopment())
 
 // App
 var app = builder.Build();
+
+app.UseClientCancellationLogging();
 
 app.UseAuthentication();
 app.UseAuthorization();
@@ -34,9 +37,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference();
 
-    using var scope = app.Services.CreateScope();
-    var seeder = scope.ServiceProvider.GetRequiredService<IDatabaseSeeder>();
-    await seeder.SeedAsync();
+    await app.SeedDatabaseAsync();
 }
 
 app.Run();
