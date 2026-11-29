@@ -6,7 +6,7 @@ public sealed class SeedingOptions
     public const int MaxPopulation = 100_000;
 
     public SeedingMode Mode { get; set; } = SeedingMode.None;
-    public int RandomSeed { get; set; } = 1337;
+    public int RandomSeed { get; set; } = 30_11_2026;
     public PopulationSeedingOptions Population { get; set; } = new();
 }
 
