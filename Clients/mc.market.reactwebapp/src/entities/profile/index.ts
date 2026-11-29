@@ -1,9 +1,11 @@
 export type {
+  AccountType,
   CurrentUserMetadata,
-  OwnerProfile,
   PublicProfile,
-} from "@/entities/profile/model/types";
+} from "./model/types";
 export {
+  clarifyAccountType,
   ensureCurrentUserMetadata,
-  mapCurrentUserMetadata,
-} from "@/entities/profile/api/profiles";
+  getPublicProfile,
+} from "./api/profiles";
+export { usePublicProfileQuery } from "./api/usePublicProfileQuery";
