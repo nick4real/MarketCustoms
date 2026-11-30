@@ -30,20 +30,20 @@ internal static class IsolatedTestComposition
     {
         var sqlServer = builder.AddSqlServer("sqlServer")
             .WithLifetime(ContainerLifetime.Session);
+#pragma warning disable ASPIREMONGODB001 // Experimental single-node replica set; transactions require one.
         var mongoServer = builder.AddMongoDB("mongoServer")
             .WithLifetime(ContainerLifetime.Session)
-            .WithSingleNodeReplicaSet();
+            .WithReplicaSet();
+#pragma warning restore ASPIREMONGODB001
 
         var catalogSqlDatabase = sqlServer.AddDatabase("catalogSqlDatabase");
-        var catalogMongoDatabase = mongoServer.AddDatabase("catalogMongoDatabase")
-            .WithDirectConnectionHealthCheck();
+        var catalogMongoDatabase = mongoServer.AddDatabase("catalogMongoDatabase");
 
         builder.AddProject<Projects.MC_Catalog_API>("catalogService")
             .WaitFor(catalogSqlDatabase)
             .WaitFor(catalogMongoDatabase)
             .WithReference(catalogSqlDatabase, "catalogSqlDatabase")
             .WithReference(catalogMongoDatabase, "catalogMongoDatabase")
-            .WithEnvironment("CATALOGMONGODATABASE_DIRECTCONNECTION", "true")
             .WithEnvironment(LocalTestIdentityEnvironment, "true")
             .WithHttpHealthCheck("/health");
     }
